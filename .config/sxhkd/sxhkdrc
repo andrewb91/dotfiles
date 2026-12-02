@@ -56,10 +56,14 @@ super + ctrl + g; s
 
 # MONITORS
 
-super + ctrl + h
+super + ctrl + t; v
+    ghostty -e nvim
+
+
+super + shift + m; h
     ~/.local/bin/i3-external
 
-super + ctrl + l
+super + shift + m; l
     ~/.local/bin/i3-internal
 
 # OLLAMA
@@ -88,25 +92,28 @@ super + ctrl + m; 9
 
 # 
 
-super + ctrl + e
-    ~/.local/bin/-beats
+super + ctrl + r; a
+    ~/.local/bin/rofi-audio.sh
 
-super + shift + n
-    ~/.local/bin/-wifi-menu.sh
+super + ctrl + r; e
+    ~/.local/bin/rofi-beats.sh
 
-super + shift + v
-    ~/.local/bin/-vpn.sh
+super + ctrl + r; m
+    ~/.local/bin/rofi-mixer.sh
+
+super + ctrl + r; n
+    ~/.local/bin/rofi-wifi-menu.sh
+
+super + ctrl + r; v
+    ~/.local/bin/rofi-vpn.sh
 
 # SYSTEM
 
 super + shift + r
     ~/.local/bin/hypr-reload.sh
-
+  
 super + shift + w
    feh --no-fehbg --bg-scale /Files/Pictures/backgrounds/Landscapes/Nature_0017.jpg	
-
-super + ctrl + w
-    ~/.local/bin/workspaces.sh
 
 super + ctrl + x
    i3lock-fancy

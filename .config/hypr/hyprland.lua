@@ -1,7 +1,7 @@
 -- Hyprland 0.56.x
 
 mainMod    = "SUPER"
-terminal   = "ghostty"
+terminal   = "alacritty"
 browser    = "brave-origin-nightly"
 fileManager = "pcmanfm"
 editor = "nvim"

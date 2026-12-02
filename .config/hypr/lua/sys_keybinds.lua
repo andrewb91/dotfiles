@@ -114,28 +114,6 @@ hl.bind(
     hl.dsp.focus({ direction = "right" })
 )
 
--- OTHER
-hl.bind(
-    "SUPER + SHIFT + M",
-    hl.dsp.exec_cmd("/usr/bin/bash /home/drew/.local/bin/hypr_toggle.sh toggle")
-  )
-
-hl.bind(
-    "SUPER + SHIFT + H",
-    hl.dsp.exec_cmd("~/.local/bin/monitor-external")
-  )
-
-hl.bind(
-    "SUPER + SHIFT + D",
-    hl.dsp.exec_cmd("~/.local/bin/monitor-internal")
-  )
-
-hl.bind(
-    "SUPER + SHIFT + R",
-    hl.dsp.exec_cmd(
-        "hyprctl reload") 
-  )
-
 -- WORKSPACES
 for i = 1, 10 do
     local key = i % 10
@@ -151,7 +129,31 @@ for i = 1, 10 do
     )
 end
 
+hl.bind("SUPER + SHIFT + M", hl.dsp.submap("monitor"))
+hl.define_submap("monitor", "reset", function()
+    hl.bind("H", hl.dsp.exec_cmd("~/.local/bin/monitor-external"))
+    hl.bind("L", hl.dsp.exec_cmd("~/.local/bin/monitor-internal"))
+    
+end)
+
 -- MULTIMEDIA KEYS
+
+hl.bind(
+    "XF86MonBrightnessUp",
+    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
+    { locked = true, repeating = true }
+)
+
+hl.bind(
+    "XF86MonBrightnessDown",
+    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
+    { locked = true, repeating = true }
+)
+
+------------------------------------------------------------
+-- AUDIO
+------------------------------------------------------------
+
 hl.bind(
     "XF86AudioRaiseVolume",
     hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 10%+"),
@@ -177,18 +179,19 @@ hl.bind(
 )
 
 hl.bind(
-    "XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
-    { locked = true, repeating = true }
+    "F2",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 10%+")
 )
 
 hl.bind(
-    "XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
-    { locked = true, repeating = true }
+    "F3",
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-")
 )
 
--- MEDIA PLAYER
+hl.bind(
+    "F4",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+)
 hl.bind(
     "XF86AudioNext",
     hl.dsp.exec_cmd("playerctl next"),
@@ -212,3 +215,40 @@ hl.bind(
     hl.dsp.exec_cmd("playerctl previous"),
     { locked = true }
 )
+
+-- OTHER
+
+hl.bind(
+    "SUPER + SHIFT + N",
+    hl.dsp.exec_cmd(
+        "qs -c noctalia --daemon ipc call settings toggle")
+)
+
+hl.bind(
+    "SUPER + SHIFT + Q",
+    hl.dsp.exec_cmd("qs -c noctalia --daemon")
+)
+hl.bind(
+    "SUPER + SHIFT + X",
+    hl.dsp.exec_cmd("hyprlock")
+)
+
+hl.bind(
+    "SUPER + PRINT",
+    hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy')
+)
+
+hl.bind(
+    "PRINT",
+    hl.dsp.exec_cmd("grim ~/screenshot-$(date +%Y%m%d-%H%M%S).png")
+)
+
+------------------------------------------------------------
+-- NOCTALIA
+------------------------------------------------------------
+
+hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+
+
