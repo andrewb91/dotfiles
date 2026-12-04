@@ -49,9 +49,9 @@ hl.define_submap("ollama", "reset", function()
     hl.bind("X", hl.dsp.exec_cmd("systemctl --user stop ollama"))
     hl.bind("R", hl.dsp.exec_cmd("systemctl --user restart ollama"))
     -- Model management
-    hl.bind("8", hl.dsp.exec_cmd("alacritty -e ollama run qwen3:8b --think=false"))
-    hl.bind("9", hl.dsp.exec_cmd("alacritty -e ollama run qwen3.5:9b --think=false"))
-    hl.bind("0", hl.dsp.exec_cmd("alacritty -e ollama run gemma4:12b --think=false"))
+    hl.bind("8", hl.dsp.exec_cmd(terminal .. " -e ollama run qwen3:8b --think=false"))
+    hl.bind("9", hl.dsp.exec_cmd(terminal .. " -e ollama run qwen3.5:9b --think=false"))
+    hl.bind("0", hl.dsp.exec_cmd(terminal .. " -e ollama run gemma4:12b --think=false"))
     
 end)
 
@@ -67,8 +67,8 @@ end)
 
 hl.bind("SUPER + CTRL + T", hl.dsp.submap("terminal"))
 hl.define_submap("terminal", "reset", function()
-    hl.bind("B", hl.dsp.exec_cmd("alacritty -e btop"))
-    hl.bind("T", hl.dsp.exec_cmd("alacritty -e tmux"))
-    hl.bind("V", hl.dsp.exec_cmd("alacritty -e nvim"))
+    hl.bind("B", hl.dsp.exec_cmd(terminal .. " -e btop"))
+    hl.bind("T", hl.dsp.exec_cmd(terminal .. " -e tmux"))
+    hl.bind("V", hl.dsp.exec_cmd(terminal .. " -e nvim"))
     
 end)

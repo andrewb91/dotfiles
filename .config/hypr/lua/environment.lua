@@ -77,6 +77,7 @@ hl.config({
     },
 })
 
+hl.env("PATH", "/home/drew/.local/bin:" .. os.getenv("PATH"))
 
 -- For Noctalia Color templates
 -- require("noctalia").apply_theme()

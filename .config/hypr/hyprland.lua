@@ -2,7 +2,7 @@
 
 mainMod    = "SUPER"
 terminal   = "alacritty"
-browser    = "brave-origin-nightly"
+browser    = "brave-origin"
 fileManager = "pcmanfm"
 editor = "nvim"
 processmonitor = "btop"
