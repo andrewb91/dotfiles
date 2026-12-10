@@ -1,0 +1,11 @@
+id = "andrew/avalanche"
+name = "Avalanche"
+version = "1.0.0"
+plugin_api = 7
+author = "andrew"
+license = "MIT"
+description = "Colorado Avalanche NHL scores and game status for the Noctalia bar."
+
+[[widget]]
+id = "score"
+entry = "score.luau"
