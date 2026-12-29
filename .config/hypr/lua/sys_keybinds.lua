@@ -4,6 +4,11 @@ hl.bind(
     hl.dsp.window.close()
 )
 
+hl.bind(
+    "SUPER + SHIFT + A",
+    hl.dsp.exec_cmd("~/.local/bin/AirplaneMode.sh")
+)
+
 -- RESTART HYPRLAND
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("hyprctl dispatch exit"))
 
@@ -149,6 +154,9 @@ hl.bind(
     hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
     { locked = true, repeating = true }
 )
+
+hl.bind("SUPER + SHIFT + X", hl.dsp.exec_cmd("noctalia msg session lock"))
+
 
 ------------------------------------------------------------
 -- AUDIO

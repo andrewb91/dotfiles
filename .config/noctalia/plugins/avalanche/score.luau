@@ -12,7 +12,7 @@ local scheduleBusy = false
 local detailBusy = false
 local lastScheduleFetch = 0
 local lastDetailFetch = 0
-local scheduleRefreshMs = 60000
+local scheduleRefreshMs = 30000
 local liveRefreshMs = 15000
 local lastError = nil
 
@@ -100,7 +100,7 @@ local function inDisplayWindow(candidate)
     if not startEpoch then return true end
 
     local now = os.time()
-    local showBefore = startEpoch - 7200
+    local showBefore = startEpoch - 14400
     local hideAfter = startEpoch + 9000 + 21600
     return now >= showBefore and now <= hideAfter
 end
@@ -233,7 +233,7 @@ local function render()
 end
 
 local function refreshDetail()
-    if not game or (game.gameState ~= "LIVE" and game.gameState ~= "CRIT") then
+if not game or (game.gameState ~= "LIVE" and game.gameState ~= "CRIT") then
         detail = nil
         return
     end
@@ -248,11 +248,37 @@ local function refreshDetail()
         method = "GET",
     }, function(response)
         detailBusy = false
+
         if response.ok then
             local decoded = noctalia.json.decode(response.body)
+
             if decoded then
                 detail = decoded
                 lastDetailFetch = noctalia.nowMs()
+
+                -- Update the main game state when the game ends.
+                local newState = decoded.gameState
+
+                if newState == "FINAL" or newState == "OFF" then
+                    game.gameState = newState
+
+                    -- Update final scores.
+                    if decoded.awayTeam then
+                        game.awayTeam = decoded.awayTeam
+                    end
+                    if decoded.homeTeam then
+                        game.homeTeam = decoded.homeTeam
+                    end
+
+                    -- Preserve final period information.
+                    if decoded.periodDescriptor then
+                        game.periodDescriptor = decoded.periodDescriptor
+                    end
+
+                    detail = nil
+                    noctalia.log("Avalanche game finished: " .. newState)
+                end
+
                 render()
             end
         else

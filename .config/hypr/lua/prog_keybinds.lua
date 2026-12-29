@@ -13,16 +13,18 @@ hl.bind(
 )
 
 hl.bind(
-    "SUPER + CTRL + A",
-    hl.dsp.exec_cmd("~/.local/bin/AirplaneMode.sh")
-)
-
-hl.bind(
     "SUPER + CTRL + B",
     hl.dsp.exec_cmd(browser)
 )
 
-hl.bind("SUPER +CTRL + F", hl.dsp.submap("files"))
+hl.bind("SUPER + CTRL + A", hl.dsp.submap("AppImages"))
+hl.define_submap("AppImages", "reset", function()
+    hl.bind("L", hl.dsp.exec_cmd("/Files/Computers/Appimages/LocalSend.AppImage"))
+    hl.bind("P", hl.dsp.exec_cmd("/Files/Computers/Appimages/pdfcraft.AppImage"))
+
+end)
+
+hl.bind("SUPER + CTRL + F", hl.dsp.submap("files"))
 hl.define_submap("files", "reset", function()
     hl.bind("A", hl.dsp.exec_cmd("xdg-open /Files/AI/"))
     hl.bind("B", hl.dsp.exec_cmd("xdg-open /run/media/drew/36f83a0d-7333-4cde-ae64-b339e202cbd1"))
@@ -38,9 +40,18 @@ hl.bind("SUPER + CTRL + G", hl.dsp.submap("games"))
 hl.define_submap("games", "reset", function()
     hl.bind("D", hl.dsp.exec_cmd("lutris lutris:rungameid/1"))
     hl.bind("L", hl.dsp.exec_cmd("lutris"))
+    hl.bind("P", hl.dsp.exec_cmd("lutris lutris:rungameid/12"))
     hl.bind("S", hl.dsp.exec_cmd("steam"))
+    hl.bind("G", hl.dsp.exec_cmd("lutris lutris:rungameid/13"))
+    hl.bind("2", hl.dsp.exec_cmd("lutris lutris:rungameid/15"))
     
 end)
+
+hl.bind(
+    "SUPER + CTRL + L",
+    hl.dsp.exec_cmd("/Files/Computers/Appimages/LocalSend.AppImage")
+)
+
 
 hl.bind("SUPER + CTRL + M", hl.dsp.submap("ollama"))
 hl.define_submap("ollama", "reset", function()
@@ -54,6 +65,11 @@ hl.define_submap("ollama", "reset", function()
     hl.bind("0", hl.dsp.exec_cmd(terminal .. " -e ollama run gemma4:12b --think=false"))
     
 end)
+
+hl.bind(
+    "SUPER + CTRL + P",
+    hl.dsp.exec_cmd("/Files/Computers/Appimages/pdfcraft.AppImage")
+)
 
 hl.bind("SUPER + CTRL + R", hl.dsp.submap("rofi"))
 hl.define_submap("rofi", "reset", function()

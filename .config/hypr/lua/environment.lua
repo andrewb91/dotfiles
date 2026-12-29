@@ -34,8 +34,8 @@ hl.config({
         rounding = 10,
         rounding_power = 2,
 
-        active_opacity = 0.8,
-        inactive_opacity = 0.7,
+        active_opacity = 0.9,
+        inactive_opacity = 0.8,
         fullscreen_opacity = 1.0,
 
         shadow = {
